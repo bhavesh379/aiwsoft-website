@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIWsoft Solutions | Next-Gen Multi-Platform Engineering</title>
+  
+  <!-- Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM & BRAND PALETTE
+       ============================================================ */
+    :root {
+      --bg-base: #040d14;
+      --bg-darker: #02070b;
+      --bg-card: rgba(8, 24, 36, 0.85);
+      
+      --color-green: #38ef7d;
+      --color-green-glow: rgba(56, 239, 125, 0.45);
+      --color-cyan: #00d2ff;
+      --color-cyan-glow: rgba(0, 210, 255, 0.45);
+      --color-orange: #ff6a00;
+      --color-orange-glow: rgba(255, 106, 0, 0.45);
+      --color-purple: #8a2be2;
+      --color-purple-glow: rgba(138, 43, 226, 0.45);
+
+      --text-main: #ffffff;
+      --text-muted: #8eaec5;
+      --border-subtle: rgba(0, 210, 255, 0.15);
+      --radius: 18px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(0, 210, 255, 0.1) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(56, 239, 125, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(255, 106, 0, 0.06) 0%, transparent 50%),
+        linear-gradient(rgba(0, 210, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 210, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 60px 60px, 60px 60px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Outfit', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ============================================================
+       NAVBAR
+       ============================================================ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 85px;
+      z-index: 1000;
+      background: rgba(4, 13, 20, 0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo-img {
+      height: 50px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(0, 210, 255, 0.5));
+      transition: transform 0.3s ease;
+    }
+    .brand-group:hover .brand-logo-img {
+      transform: scale(1.05) rotate(-2deg);
+    }
+
+    .brand-name {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-name .main-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    .brand-name .main-title span.white { color: #fff; }
+    .brand-name .main-title span.cyan {
+      background: linear-gradient(90deg, #00d2ff, #38ef7d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-name .sub-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--color-orange);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      transition: 0.2s ease;
+    }
+    .nav-links a:hover {
+      color: var(--color-cyan);
+    }
+
+    .btn-quote {
+      background: linear-gradient(135deg, var(--color-orange), #e63900);
+      color: #fff !important;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.75rem 1.6rem;
+      border-radius: 50px;
+      box-shadow: 0 4px 20px rgba(255, 106, 0, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+    .btn-quote:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(255, 106, 0, 0.65);
+    }
+
+    /* ============================================================
+       HERO: FULL-WIDTH POSTER WITH DIAGONAL SHIMMER
+       ============================================================ */
+    .hero-fullwidth-wrapper {
+      position: relative;
+      width: 100vw;
+      margin-left: calc(-50vw + 50%);
+      margin-right: calc(-50vw + 50%);
+      margin-top: 85px;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #02070b;
+    }
+
+    .hero-bg-poster {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 1;
+      filter: brightness(0.95) contrast(1.05);
+      transform: scale(1.01);
+      transition: transform 0.8s ease;
+    }
+
+    .hero-gradient-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: 
+        linear-gradient(to bottom, rgba(4, 13, 20, 0.4) 0%, rgba(4, 13, 20, 0.1) 40%, rgba(4, 13, 20, 0.35) 75%, var(--bg-base) 100%),
+        radial-gradient(circle at center, rgba(4, 13, 20, 0.25) 0%, rgba(2, 7, 11, 0.55) 100%);
+      pointer-events: none;
+    }
+
+    .diagonal-shimmer {
+      position: absolute;
+      top: -60%;
+      left: -60%;
+      width: 220%;
+      height: 140px;
+      z-index: 3;
+      pointer-events: none;
+      clip-path: polygon(15% 0%, 100% 0%, 85% 100%, 0% 100%);
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0, 210, 255, 0.1) 20%,
+        rgba(0, 210, 255, 0.45) 45%,
+        rgba(56, 239, 125, 0.85) 50%,
+        rgba(255, 110, 32, 0.55) 55%,
+        rgba(0, 210, 255, 0.1) 80%,
+        transparent 100%
+      );
+      filter: drop-shadow(0 0 25px rgba(0, 210, 255, 0.8));
+      transform: rotate(-35deg);
+      animation: diagonalSweep 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes diagonalSweep {
+      0% {
+        transform: translate(-50%, -50%) rotate(-35deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.9;
+      }
+      80% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(50%, 50%) rotate(-35deg);
+        opacity: 0;
+      }
+    }
+
+    .hud-corner {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-color: var(--color-cyan);
+      border-style: solid;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.8;
+    }
+    .hud-top-left { top: 30px; left: 30px; border-width: 3px 0 0 3px; }
+    .hud-top-right { top: 30px; right: 30px; border-width: 3px 3px 0 0; }
+    .hud-bottom-left { bottom: 30px; left: 30px; border-width: 0 0 3px 3px; }
+    .hud-bottom-right { bottom: 30px; right: 30px; border-width: 0 3px 3px 0; }
+
+    .floating-badge {
+      position: absolute;
+      background: rgba(4, 15, 23, 0.85);
+      backdrop-filter: blur(14px);
+      padding: 10px 22px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      z-index: 6;
+      animation: floatBadge 4s ease-in-out infinite alternate;
+    }
+    .badge-top-right {
+      top: 40px;
+      right: 40px;
+      border: 1px solid var(--color-green);
+      box-shadow: 0 0 20px var(--color-green-glow);
+    }
+    .badge-top-right i { color: var(--color-green); }
+
+    .badge-bottom-left {
+      bottom: 40px;
+      left: 40px;
+      border: 1px solid var(--color-orange);
+      box-shadow: 0 0 20px var(--color-orange-glow);
+      animation-delay: 1.5s;
+    }
+    .badge-bottom-left i { color: var(--color-orange); }
+
+    .badge-top-left {
+      top: 40px;
+      left: 40px;
+      border: 1px solid var(--color-cyan);
+      box-shadow: 0 0 20px var(--color-cyan-glow);
+      animation-delay: 2.5s;
+    }
+    .badge-top-left i { color: var(--color-cyan); }
+
+    @keyframes floatBadge {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-12px); }
+    }
+
+    /* ============================================================
+       HERO HEADLINE: BRIGHTER LUMINESCENT TEXT
+       ============================================================ */
+    .hero-overlay-content {
+      position: relative;
+      z-index: 10;
+      max-width: 1020px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 20px;
+      border-radius: 50px;
+      background: rgba(0, 210, 255, 0.15);
+      border: 1px solid rgba(0, 210, 255, 0.5);
+      color: var(--color-cyan);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 1.4rem;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 25px rgba(0, 210, 255, 0.3);
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 1.6rem;
+      color: #ffffff;
+      text-shadow: 0 3px 15px rgba(0, 0, 0, 0.9);
+    }
+
+    /* MUCH BRIGHTER ELECTRIC GREEN */
+    .text-stroke-green {
+      color: rgba(0, 255, 150, 0.70);
+      -webkit-text-stroke: 1.8px #ffffff;
+      paint-order: stroke fill;
+      font-weight: 900;
+      display: inline-block;
+      margin-right: 12px;
+      filter: drop-shadow(0 0 16px rgba(0, 255, 150, 0.65)) drop-shadow(0 0 4px rgba(255, 255, 255, 0.85));
+    }
+
+    /* MUCH BRIGHTER SOLAR ORANGE */
+    .text-stroke-orange {
+      color: rgba(255, 136, 16, 0.70);
+      -webkit-text-stroke: 1.8px #ffffff;
+      paint-order: stroke fill;
+      font-weight: 900;
+      display: inline-block;
+      filter: drop-shadow(0 0 16px rgba(255, 110, 0, 0.65)) drop-shadow(0 0 4px rgba(255, 255, 255, 0.85));
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: #f0f6fa;
+      max-width: 760px;
+      margin: 0 auto 2.4rem auto;
+      text-shadow: 0 3px 15px rgba(0, 0, 0, 0.95);
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.95rem 2.2rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .btn-main {
+      background: linear-gradient(135deg, var(--color-orange), #ff3700);
+      color: #fff;
+      box-shadow: 0 8px 30px rgba(255, 106, 0, 0.6);
+    }
+    .btn-main:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(255, 106, 0, 0.8);
+    }
+    .btn-outline {
+      background: rgba(4, 15, 23, 0.8);
+      border: 1px solid rgba(0, 210, 255, 0.5);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+    .btn-outline:hover {
+      background: rgba(0, 210, 255, 0.25);
+      border-color: var(--color-cyan);
+    }
+
+    /* ============================================================
+       VIBRANT & COLORFUL 4 CARDS SECTION
+       ============================================================ */
+    .section {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 4rem auto;
+    }
+
+    .section-tag {
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 0.8rem;
+      padding: 4px 14px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--color-cyan);
+    }
+
+    .section-header h2 {
+      font-size: 2.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .vibrant-card {
+      position: relative;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 2.4rem 2rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+    }
+    .vibrant-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      transition: height 0.4s ease;
+    }
+    .vibrant-card:hover {
+      transform: translateY(-10px);
+    }
+
+    /* Card 1: Green */
+    .card-mobile::before { background: linear-gradient(90deg, #38ef7d, #11998e); }
+    .card-mobile:hover {
+      border-color: rgba(56, 239, 125, 0.5);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 35px var(--color-green-glow);
+    }
+    .card-mobile .card-icon {
+      background: linear-gradient(135deg, rgba(56, 239, 125, 0.2), rgba(17, 153, 142, 0.1));
+      color: #38ef7d;
+      border: 1px solid rgba(56, 239, 125, 0.4);
+    }
+    .card-mobile .card-pill { color: #38ef7d; border-color: rgba(56, 239, 125, 0.3); }
+
+    /* Card 2: Electric Cyan */
+    .card-web::before { background: linear-gradient(90deg, #00d2ff, #3a7bd5); }
+    .card-web:hover {
+      border-color: rgba(0, 210, 255, 0.5);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 35px var(--color-cyan-glow);
+    }
+    .card-web .card-icon {
+      background: linear-gradient(135deg, rgba(0, 210, 255, 0.2), rgba(58, 123, 213, 0.1));
+      color: #00d2ff;
+      border: 1px solid rgba(0, 210, 255, 0.4);
+    }
+    .card-web .card-pill { color: #00d2ff; border-color: rgba(0, 210, 255, 0.3); }
+
+    /* Card 3: Ice Violet */
+    .card-desktop::before { background: linear-gradient(90deg, #9d50bb, #6e48aa); }
+    .card-desktop:hover {
+      border-color: rgba(157, 80, 187, 0.5);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 35px var(--color-purple-glow);
+    }
+    .card-desktop .card-icon {
+      background: linear-gradient(135deg, rgba(157, 80, 187, 0.2), rgba(110, 72, 170, 0.1));
+      color: #b87ef8;
+      border: 1px solid rgba(157, 80, 187, 0.4);
+    }
+    .card-desktop .card-pill { color: #b87ef8; border-color: rgba(157, 80, 187, 0.3); }
+
+    /* Card 4: Fiery Orange */
+    .card-cloud::before { background: linear-gradient(90deg, #ff8c00, #ff4500); }
+    .card-cloud:hover {
+      border-color: rgba(255, 106, 0, 0.5);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 35px var(--color-orange-glow);
+    }
+    .card-cloud .card-icon {
+      background: linear-gradient(135deg, rgba(255, 140, 0, 0.2), rgba(255, 69, 0, 0.1));
+      color: #ff8c00;
+      border: 1px solid rgba(255, 140, 0, 0.4);
+    }
+    .card-cloud .card-pill { color: #ff8c00; border-color: rgba(255, 140, 0, 0.3); }
+
+    .card-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+    .vibrant-card:hover .card-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .vibrant-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.8rem;
+      font-weight: 700;
+    }
+
+    .vibrant-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+      margin-bottom: 1.8rem;
+    }
+
+    .card-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .card-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid;
+    }
+
+    /* ============================================================
+       ENQUIRY FORM
+       ============================================================ */
+    .enquiry-section {
+      padding: 60px 0 100px 0;
+      position: relative;
+    }
+
+    .enquiry-card-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, rgba(12, 33, 49, 0.9), rgba(6, 17, 26, 0.95));
+      border: 1px solid rgba(0, 210, 255, 0.28);
+      border-radius: 24px;
+      padding: 3.5rem;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(0, 210, 255, 0.12);
+      position: relative;
+    }
+
+    .enquiry-title-box {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .enquiry-title-box h3 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .enquiry-title-box p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .form-group.full {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .input-field {
+      width: 100%;
+      background: rgba(3, 10, 16, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: var(--color-cyan);
+      box-shadow: 0 0 16px rgba(0, 210, 255, 0.35);
+      background: #030a10;
+    }
+
+    select.input-field {
+      cursor: pointer;
+    }
+    select.input-field option {
+      background: #081a26;
+      color: #fff;
+    }
+
+    textarea.input-field {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .btn-submit-form {
+      grid-column: span 2;
+      background: linear-gradient(135deg, var(--color-green), #20b85c);
+      color: #030e15;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 1.1rem;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 25px rgba(56, 239, 125, 0.4);
+      margin-top: 0.6rem;
+    }
+    .btn-submit-form:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(56, 239, 125, 0.6);
+    }
+
+    .form-toast {
+      display: none;
+      grid-column: span 2;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: rgba(56, 239, 125, 0.15);
+      border: 1px solid var(--color-green);
+      border-radius: 10px;
+      color: #fff;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    /* ============================================================
+       CONTACT DETAILS UNDER FOOTER
+       ============================================================ */
+    .footer-hub {
+      background: var(--bg-darker);
+      border-top: 1px solid var(--border-subtle);
+      padding: 70px 0 35px 0;
+      position: relative;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 50px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-brand p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin: 1.2rem 0;
+      max-width: 300px;
+    }
+
+    .footer-col h4 {
+      font-size: 1.1rem;
+      margin-bottom: 1.4rem;
+      color: #fff;
+      position: relative;
+    }
+    .footer-col h4::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 25px;
+      height: 2px;
+      background: var(--color-cyan);
+    }
+
+    .contact-info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    .contact-info-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+    .contact-info-list li i {
+      color: var(--color-cyan);
+      font-size: 1.05rem;
+      margin-top: 4px;
+    }
+    .contact-info-list li a {
+      color: #fff;
+      transition: color 0.2s ease;
+    }
+    .contact-info-list li a:hover {
+      color: var(--color-green);
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .footer-links a {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      transition: all 0.2s ease;
+    }
+    .footer-links a:hover {
+      color: var(--color-cyan);
+      transform: translateX(4px);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 1rem;
+    }
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: all 0.3s ease;
+    }
+    .social-btn:hover {
+      background: var(--color-cyan);
+      color: #030e15;
+      transform: translateY(-2px);
+    }
+
+    .bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 25px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* ============================================================
+       RESPONSIVE ADJUSTMENTS
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-title { font-size: 2.1rem; }
+      .text-stroke-green, .text-stroke-orange {
+        display: block;
+        margin: 6px 0;
+      }
+      .enquiry-card-wrapper { padding: 2rem 1.4rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full, .btn-submit-form, .form-toast { grid-column: span 1; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .floating-badge { display: none; }
+      .hud-corner { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container nav-container">
+      
+      <!-- LOGO + BRAND NAME -->
+      <a href="#" class="brand-group">
+        <img 
+          src="aiwsoft-logo.png" 
+          alt="AIW" 
+          class="brand-logo-img"
+          onerror="this.onerror=null; this.src='https://placehold.co/70x70/04131d/00d2ff?text=AIW';" 
+        />
+        <div class="brand-name">
+          <div class="main-title">
+            <span class="white">AIW</span><span class="cyan">soft</span>
+          </div>
+          <div class="sub-title">SOLUTIONS</div>
+        </div>
+      </a>
+
+      <!-- Links -->
+      <ul class="nav-links">
+        <li><a href="#solutions">Platforms</a></li>
+        <li><a href="#enquiry">Enquiry</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li>
+          <a href="#enquiry" class="btn-quote">
+            <i class="fa-solid fa-bolt"></i> Get Free Quote
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ================= HERO: CLEAR FULL-WIDTH POSTER WITH DIAGONAL SHIMMER ================= -->
+  <section class="hero-fullwidth-wrapper">
+    
+    <!-- Clear Edge-to-Edge Poster -->
+    <img 
+      src="aiwsoft-poster.png" 
+      alt="AIWsoft Poster Background" 
+      class="hero-bg-poster"
+      onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/02070b/00d2ff?text=aiwsoft-poster.png+Full+Width';" 
+    />
+
+    <!-- Ambient vignette -->
+    <div class="hero-gradient-overlay"></div>
+
+    <!-- DIAGONAL LASER-BLADE SHIMMER -->
+    <div class="diagonal-shimmer"></div>
+
+    <!-- HUD Brackets -->
+    <div class="hud-corner hud-top-left"></div>
+    <div class="hud-corner hud-top-right"></div>
+    <div class="hud-corner hud-bottom-left"></div>
+    <div class="hud-corner hud-bottom-right"></div>
+
+    <!-- Floating Badges -->
+    <div class="floating-badge badge-top-right">
+      <i class="fa-solid fa-mobile-screen"></i> Android & iOS 120 FPS
+    </div>
+    <div class="floating-badge badge-bottom-left">
+      <i class="fa-solid fa-cubes"></i> Single Flutter Codebase
+    </div>
+    <div class="floating-badge badge-top-left">
+      <i class="fa-solid fa-display"></i> macOS & Windows Ready
+    </div>
+
+    <!-- OVERLAID HERO TEXT -->
+    <div class="hero-overlay-content">
+      <div class="hero-badge">
+        <i class="fa-solid fa-code-fork"></i> Enterprise Cross-Platform Architects
+      </div>
+
+      <h1 class="hero-title">
+        Cross-Platform Power.<br />
+        <!-- BRIGHT VIBRANT TEXT -->
+        <span class="text-stroke-green">Native Speed.</span>
+        <span class="text-stroke-orange">One Codebase.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        We build fluid, ultra-responsive digital products engineered for <strong>Android, iOS, Web, and Desktop (Windows & macOS)</strong> powered by Google Flutter.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#enquiry" class="btn btn-main">
+          <i class="fa-solid fa-paper-plane"></i> Launch an Enquiry
+        </a>
+        <a href="#solutions" class="btn btn-outline">
+          <i class="fa-solid fa-layer-group"></i> Explore Platforms
+        </a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ================= VIBRANT & COLORFUL 4 CARDS ================= -->
+  <section class="section" id="solutions">
+    <div class="container">
+      
+      <div class="section-header">
+        <span class="section-tag">Cross-Platform Capabilities</span>
+        <h2>High-Performance Multi-Screen Solutions</h2>
+        <p>Target every operating system with zero friction. We eliminate disjointed codebases while retaining native performance.</p>
+      </div>
+
+      <div class="cards-grid">
+        
+        <!-- CARD 1: Mobile (Emerald Green Theme) -->
+        <div class="vibrant-card card-mobile">
+          <div>
+            <div class="card-icon">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+            </div>
+            <h3>Mobile (Android & iOS)</h3>
+            <p>Direct machine code ARM compilation guaranteeing silky 120Hz scrolling, deep hardware sensor integration, biometrics, offline caching, and push notifications.</p>
+          </div>
+          <div class="card-pills-row">
+            <span class="card-pill">Play Store</span>
+            <span class="card-pill">Apple App Store</span>
+            <span class="card-pill">Riverpod</span>
+          </div>
+        </div>
+
+        <!-- CARD 2: Web Applications (Electric Cyan Theme) -->
+        <div class="vibrant-card card-web">
+          <div>
+            <div class="card-icon">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+            <h3>Web Applications (PWA)</h3>
+            <p>Sub-second initial loads accelerated by WebAssembly (WASM) and CanvasKit. Built for enterprise SaaS, multi-tenant administrative portals, and responsive PWAs.</p>
+          </div>
+          <div class="card-pills-row">
+            <span class="card-pill">WASM Engine</span>
+            <span class="card-pill">PWA Offline</span>
+            <span class="card-pill">CanvasKit</span>
+          </div>
+        </div>
+
+        <!-- CARD 3: Desktop Systems (Ice Violet Theme) -->
+        <div class="vibrant-card card-desktop">
+          <div>
+            <div class="card-icon">
+              <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <h3>Desktop (Windows & Mac)</h3>
+            <p>Heavyweight native desktop software with multi-window workflows, local file system manipulation, direct GPU computation, menu bar integrations, and background daemons.</p>
+          </div>
+          <div class="card-pills-row">
+            <span class="card-pill">macOS Cocoa</span>
+            <span class="card-pill">Windows Win32</span>
+            <span class="card-pill">Linux GTK</span>
+          </div>
+        </div>
+
+        <!-- CARD 4: Cloud & APIs (Fiery Orange Theme) -->
+        <div class="vibrant-card card-cloud">
+          <div>
+            <div class="card-icon">
+              <i class="fa-solid fa-server"></i>
+            </div>
+            <h3>APIs & Cloud Systems</h3>
+            <p>Flawless connection to Firebase, Supabase, GraphQL, and microservice clusters with automated end-to-end CI/CD build deployment pipes.</p>
+          </div>
+          <div class="card-pills-row">
+            <span class="card-pill">Firebase Realtime</span>
+            <span class="card-pill">GraphQL / REST</span>
+            <span class="card-pill">CI/CD Deploy</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= ENQUIRY FORM ================= -->
+  <section class="enquiry-section" id="enquiry">
+    <div class="container">
+      
+      <div class="enquiry-card-wrapper">
+        
+        <div class="enquiry-title-box">
+          <span class="section-tag" style="color: var(--color-orange); border-color: rgba(255, 106, 0, 0.3);">Project Consultation</span>
+          <h3>Start Your Project Enquiry</h3>
+          <p>Fill out your details below and our Flutter engineering architect will deliver a free architecture proposal & quotation.</p>
+        </div>
+
+        <form id="projectForm" onsubmit="handleFormSubmit(event)">
+          <div class="form-grid">
+            
+            <div class="form-group">
+              <label for="name">Your Name *</label>
+              <input type="text" id="name" class="input-field" placeholder="e.g. Alex Morgan" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Work Email *</label>
+              <input type="email" id="email" class="input-field" placeholder="alex@company.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone / WhatsApp</label>
+              <input type="tel" id="phone" class="input-field" placeholder="+1 (555) 019-2834" />
+            </div>
+
+            <div class="form-group">
+              <label for="platform">Primary Target Platform *</label>
+              <select id="platform" class="input-field" required>
+                <option value="" disabled selected>Select Target Platform</option>
+                <option value="complete">All-in-One Suite (Mobile, Web & Desktop)</option>
+                <option value="mobile">Mobile Only (iOS & Android)</option>
+                <option value="web">Web Application / SaaS Portal</option>
+                <option value="desktop">Desktop App (Windows / macOS)</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="budget">Estimated Budget Range</label>
+              <select id="budget" class="input-field">
+                <option value="mvp">&lt; $5,000 (MVP / Prototype Build)</option>
+                <option value="standard" selected>$5,000 - $15,000 (Commercial Application)</option>
+                <option value="enterprise">$15,000 - $35,000 (Enterprise Multi-Platform Suite)</option>
+                <option value="scale">$35,000+ (Full Scale Solution)</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="details">Project Requirements & Scope *</label>
+              <textarea id="details" class="input-field" placeholder="Tell us about the features, timeline, design status, or core problem your app solves..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit-form" id="submitBtn">
+              <i class="fa-solid fa-paper-plane"></i> Submit Project Enquiry
+            </button>
+
+            <div class="form-toast" id="toastMessage">
+              <i class="fa-solid fa-circle-check" style="color: var(--color-green); margin-right: 8px;"></i>
+              <strong>Enquiry Received!</strong> Our lead Flutter architect will review your project and email you within 24 hours.
+            </div>
+
+          </div>
+        </form>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= CONTACT DETAILS UNDER FOOTER ================= -->
+  <footer class="footer-hub" id="contact">
+    <div class="container">
+      
+      <div class="contact-grid">
+        
+        <!-- Column 1: Brand Info -->
+        <div class="footer-brand">
+          <div class="brand-group">
+            <img src="aiwsoft-logo.png" alt="AIWsoft" class="brand-logo-img" style="height: 44px;" onerror="this.style.display='none'" />
+            <div class="brand-name">
+              <div class="main-title" style="font-size: 1.4rem;">
+                <span class="white">AIW</span><span class="cyan">soft</span>
+              </div>
+              <div class="sub-title" style="font-size: 0.65rem;">SOLUTIONS</div>
+            </div>
+          </div>
+          <p>
+            Pioneering high-velocity cross-platform engineering with Google Flutter. Build once, deploy everywhere.
+          </p>
+          <div class="social-row">
+            <a href="#" class="social-btn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-btn" title="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="social-btn" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-btn" title="Discord"><i class="fa-brands fa-discord"></i></a>
+          </div>
+        </div>
+
+        <!-- Column 2: Direct Contact Details -->
+        <div class="footer-col">
+          <h4>Contact Details</h4>
+          <ul class="contact-info-list">
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <div>
+                <small style="display:block; color: #5c7588;">Email Us</small>
+                <a href="mailto:contact@aiwsoft.com">contact@aiwsoft.com</a>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <div>
+                <small style="display:block; color: #5c7588;">Phone / WhatsApp</small>
+                <a href="tel:+1234567890">+1 (234) 567-890</a>
+              </div>
+            </li>
+            <li>
+              <i class="fa-solid fa-clock"></i>
+              <div>
+                <small style="display:block; color: #5c7588;">Business Hours</small>
+                <span>Mon – Fri: 9:00 AM – 6:00 PM</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Platform Specialties -->
+        <div class="footer-col">
+          <h4>Platforms</h4>
+          <ul class="footer-links">
+            <li><a href="#solutions"><i class="fa-brands fa-android" style="color: var(--color-green); margin-right: 6px;"></i> Android Native App</a></li>
+            <li><a href="#solutions"><i class="fa-brands fa-apple" style="color: var(--color-cyan); margin-right: 6px;"></i> iOS App Store</a></li>
+            <li><a href="#solutions"><i class="fa-solid fa-globe" style="color: #38b6ff; margin-right: 6px;"></i> Flutter Web (WASM)</a></li>
+            <li><a href="#solutions"><i class="fa-brands fa-windows" style="color: #b87ef8; margin-right: 6px;"></i> Windows & macOS PC</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Location / HQ -->
+        <div class="footer-col">
+          <h4>Headquarters</h4>
+          <ul class="contact-info-list">
+            <li>
+              <i class="fa-solid fa-location-dot" style="color: var(--color-orange);"></i>
+              <div>
+                <strong style="color: #fff;">AIWsoft Solutions Hub</strong><br />
+                Global Technology Park<br />
+                Cross-Platform Innovation Center
+              </div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="bottom-bar">
+        <div>
+          © <span id="yearSpan"></span> <strong>AIWsoft Solutions</strong>. All rights reserved.
+        </div>
+        <div>
+          <span>Engineered with Dart & Google Flutter</span>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script>
+    document.getElementById("yearSpan").textContent = new Date().getFullYear();
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const toast = document.getElementById("toastMessage");
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Transmitting Enquiry...';
+
+      setTimeout(() => {
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Transmitted Successfully';
+        toast.style.display = "block";
+        document.getElementById("projectForm").reset();
+
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit Project Enquiry';
+        }, 5000);
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
